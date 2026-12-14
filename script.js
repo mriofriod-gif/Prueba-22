@@ -73,7 +73,7 @@ const QUESTIONS = [
   }
 ];
 
-const STORAGE_KEY = 'evaluacion_wifi_intento_v1';
+const STORAGE_KEY = 'evaluacion_wifi_intento_v2';
 const $ = (id) => document.getElementById(id);
 
 let studentName = '';

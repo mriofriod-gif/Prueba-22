@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Evaluación interactiva de conocimientos básicos sobre redes Wi-Fi.">
+  <title>Evaluación Wi-Fi | Informática</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <a class="brand" href="#" aria-label="Evaluación Wi-Fi, inicio">
+        <span class="brand-mark">W</span>
+        <span>REDES <strong>WI-FI</strong></span>
+      </a>
+      <span class="top-tag">EVALUACIÓN DE INFORMÁTICA</span>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="live-dot"></span> PRUEBA DE CONOCIMIENTOS</p>
+        <h1>¿Qué tanto<br><span>sabes de Wi-Fi?</span></h1>
+        <p class="hero-description">Pon a prueba tus conocimientos sobre cobertura, frecuencias, interferencias y seguridad de las redes inalámbricas.</p>
+        <div class="feature-row">
+          <span>◷ 30 segundos por pregunta</span>
+          <span>✦ 10 preguntas</span>
+        </div>
+      </div>
+      <div class="signal-art" aria-hidden="true">
+        <div class="signal-ring ring-one"></div>
+        <div class="signal-ring ring-two"></div>
+        <div class="signal-ring ring-three"></div>
+        <div class="signal-core"><span>Wi-Fi</span><small>2.4 / 5 GHz</small></div>
+        <span class="orbit-dot dot-one"></span>
+        <span class="orbit-dot dot-two"></span>
+        <span class="orbit-dot dot-three"></span>
+      </div>
+    </section>
+
+    <section class="main-card" id="welcome-screen">
+      <div class="card-heading">
+        <div>
+          <p class="eyebrow">ANTES DE COMENZAR</p>
+          <h2>Identificación del estudiante</h2>
+        </div>
+        <span class="step-label">PASO 01 / 02</span>
+      </div>
+      <label for="student-name">Nombre y apellido</label>
+      <input id="student-name" type="text" maxlength="80" autocomplete="name" placeholder="Escribe tu nombre completo">
+      <p class="input-hint" id="name-error" role="alert"></p>
+      <div class="rules-grid">
+        <div class="rule"><span class="rule-icon">10</span><div><strong>10 preguntas</strong><small>Una pregunta a la vez</small></div></div>
+        <div class="rule"><span class="rule-icon">30s</span><div><strong>Tiempo limitado</strong><small>El tiempo corre al iniciar</small></div></div>
+        <div class="rule"><span class="rule-icon">1×</span><div><strong>Un intento</strong><small>En este navegador y dispositivo</small></div></div>
+      </div>
+      <button class="primary-button" id="start-btn">Iniciar evaluación <span>→</span></button>
+      <p class="privacy-note">Al iniciar, se guardará un intento en este navegador. No cierres ni actualices la página durante la prueba.</p>
+    </section>
+
+    <section class="main-card quiz-card hidden" id="quiz-screen" aria-live="polite">
+      <div class="quiz-topline">
+        <span class="question-count" id="question-count">PREGUNTA 01 / 10</span>
+        <div class="timer" id="timer"><span class="timer-dot"></span><span id="time-left">00:30</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progress-fill"></div></div>
+      <p class="eyebrow question-topic" id="question-topic">FUNDAMENTOS WI-FI</p>
+      <h2 class="question-title" id="question-text">Pregunta</h2>
+      <div class="answers" id="answers"></div>
+      <div class="quiz-footer">
+        <span id="answered-label">Selecciona una respuesta</span>
+        <button class="primary-button next-button" id="next-btn" disabled>Continuar <span>→</span></button>
+      </div>
+    </section>
+
+    <section class="main-card result-card hidden" id="result-screen" aria-live="polite">
+      <div class="result-icon" id="result-icon">✓</div>
+      <p class="eyebrow">EVALUACIÓN COMPLETADA</p>
+      <h2 id="result-title">¡Buen trabajo!</h2>
+      <p class="result-student" id="result-student"></p>
+      <div class="score-panel">
+        <span>CALIFICACIÓN FINAL</span>
+        <div><strong id="final-score">0.0</strong><small>/ 10</small></div>
+        <div class="score-track"><div class="score-fill" id="score-fill"></div></div>
+        <p id="score-message"></p>
+      </div>
+      <div class="result-stats">
+        <div><strong id="correct-count">0</strong><span>Correctas</span></div>
+        <div><strong id="wrong-count">0</strong><span>Incorrectas</span></div>
+        <div><strong id="timeout-count">0</strong><span>Sin responder</span></div>
+      </div>
+      <p class="saved-message" id="saved-message">Tu resultado quedó guardado en este navegador.</p>
+      <button class="secondary-button" id="review-btn">Revisar respuestas</button>
+      <div class="review-list hidden" id="review-list"></div>
+    </section>
+
+    <footer class="footer">
+      <span>RECURSOS DE APRENDIZAJE · REDES INALÁMBRICAS</span>
+      <span>Evaluación interactiva</span>
+    </footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
